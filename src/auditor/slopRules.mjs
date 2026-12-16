@@ -3,7 +3,7 @@ export const SLOP_RULES = [
     id: 'purple-gradient-slop',
     severity: 'HIGH',
     category: 'color',
-    pattern: /(?:from|via|to)-(?:purple|violet|fuchsia|indigo)-[4-7]00[\s\S]{0,60}(?:to|via)-(?:cyan|blue|pink|fuchsia|purple|indigo)-[3-6]00|linear-gradient\([^)]*(?:#(?:7c3aed|8b5cf6|9333ea|a855f7|6366f1)|purple|violet)[^)]*(?:#(?:06b6d4|3b82f6|ec4899|22d3ee)|cyan|pink|blue)/i,
+    pattern: /(?:^|[\s"'`])(?:from|via)-(?:purple|violet|fuchsia|indigo)-[4-7]00[^\n"'`]{0,60}\b(?:to|via)-(?:cyan|blue|pink|fuchsia)-[3-6]00\b|(?:^|[\s"'`])(?:from|via)-(?:cyan|blue|pink)-[3-6]00[^\n"'`]{0,60}\b(?:to|via)-(?:purple|violet|fuchsia|indigo)-[4-7]00\b|linear-gradient\([^;}{]{0,160}(?:#(?:7c3aed|8b5cf6|9333ea|a855f7|6366f1)|\b(?:purple|violet)\b)[^;}{]{0,120}(?:#(?:06b6d4|3b82f6|ec4899|22d3ee)|\b(?:cyan|pink|blue)\b)/i,
     message: 'Generic AI purple/indigo-to-cyan/pink gradient surface; replace with a domain-grounded neutral ramp and restrained accent.',
   },
   {
@@ -17,7 +17,7 @@ export const SLOP_RULES = [
     id: 'blurred-orb-blob',
     severity: 'HIGH',
     category: 'visuals',
-    pattern: /\bblur-(?:2xl|3xl)\b[^"\n]*\brounded-full\b|\brounded-full\b[^"\n]*\bblur-(?:2xl|3xl)\b/i,
+    pattern: /\bblur-(?:2xl|3xl)\b[^"'\`\n]*\brounded-full\b|\brounded-full\b[^"'\`\n]*\bblur-(?:2xl|3xl)\b/i,
     message: 'Decorative blurred orb/blob background detected; replace filler glow orbs with authentic product imagery or calm negative space.',
   },
   {
@@ -38,7 +38,7 @@ export const SLOP_RULES = [
     id: 'emoji-ui-clutter',
     severity: 'HIGH',
     category: 'icons',
-    pattern: /<(?:h[1-4]|button|a|span|li)\b[^>]*>[^<\n]*[🚀✨🔥💡⚡🎯🎉👋🌟🤖💎]/u,
+    pattern: /<(?:h[1-4]|button|a|span|li)\b[^>]*?(?<!\/)>[^<\n]*[🚀✨🔥💡⚡🎯🎉👋🌟🤖💎]/u,
     message: 'Emoji used as UI chrome/decoration; replace with a single consistent line-icon family or clean typography.',
   },
   {
@@ -59,7 +59,7 @@ export const SLOP_RULES = [
     id: 'uppercase-micro-tracking',
     severity: 'MEDIUM',
     category: 'typography',
-    pattern: /\btracking-(?:wider|widest)\b[^"\n]*\buppercase\b|\buppercase\b[^"\n]*\btracking-(?:wider|widest)\b/i,
+    pattern: /\btracking-(?:wider|widest)\b[^"'\`\n]*\buppercase\b|\buppercase\b[^"'\`\n]*\btracking-(?:wider|widest)\b/i,
     message: 'Widely tracked uppercase label pattern; prefer sentence case unless intentionally designed as a Swiss micro-label system.',
   },
   {

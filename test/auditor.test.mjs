@@ -125,3 +125,29 @@ test('skips node_modules, dist, .next, minified bundles, and binary files safely
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('avoids false positives on single-quoted separate elements, self-closing tags, and same-hue indigo tones', () => {
+  const dir = makeTempDir('ds-audit-fp-');
+  try {
+    writeFixture(
+      dir,
+      'src/Safe.tsx',
+      [
+        "export const Safe = () => (",
+        "  <div>",
+        "    <span className='uppercase'>Pro</span> <span className='tracking-widest'>Plan</span>",
+        "    <div className='blur-3xl' /><div className='rounded-full' />",
+        "    <span className='dot' /> 🚀",
+        "    <div className='bg-gradient-to-b from-indigo-900 to-indigo-950' />",
+        "  </div>",
+        ");",
+      ].join('\n')
+    );
+
+    const report = auditDirectory(dir, { strict: true });
+    assert.equal(report.findings.length, 0, `unexpected findings: ${JSON.stringify(report.findings)}`);
+    assert.equal(report.passed, true);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

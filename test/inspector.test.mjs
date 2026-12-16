@@ -19,7 +19,11 @@ function startFixtureServer(routes) {
       const { port } = server.address();
       resolve({
         baseUrl: `http://127.0.0.1:${port}`,
-        close: () => new Promise((r) => server.close(r)),
+        close: () =>
+          new Promise((r) => {
+            server.closeAllConnections?.();
+            server.close(r);
+          }),
       });
     });
   });
@@ -40,6 +44,56 @@ test('assertSafeUrl blocks non-http schemes, loopback, private IPv4, link-local,
 
   const allowed = await assertSafeUrl('http://127.0.0.1:3000/', { allowLocal: true });
   assert.equal(allowed.hostname, '127.0.0.1');
+});
+
+test('assertSafeUrl blocks non-canonical IPv6, embedded IPv4 IPv6, reserved IPv4, trailing dot local, and allows fe8::1', async () => {
+  await assert.rejects(() => assertSafeUrl('http://[::127.0.0.1]/'), /private|local/i);
+  await assert.rejects(() => assertSafeUrl('http://[64:ff9b::127.0.0.1]/'), /private|local/i);
+  await assert.rejects(() => assertSafeUrl('http://[2002:7f00:0001::]/'), /private|local/i);
+  await assert.rejects(() => assertSafeUrl('http://224.0.0.1/'), /private|local/i);
+  await assert.rejects(() => assertSafeUrl('http://198.18.0.1/'), /private|local/i);
+  await assert.rejects(() => assertSafeUrl('http://mybox.local./'), /private|local/i);
+
+  const nonCanonicalLookup = async () => [{ address: '0:0:0:0:0:ffff:127.0.0.1', family: 6 }];
+  await assert.rejects(
+    () => assertSafeUrl('https://noncanon.example/', { lookup: nonCanonicalLookup }),
+    /private|local/i
+  );
+
+  const publicV6 = await assertSafeUrl('http://[fe8::1]/');
+  assert.equal(publicV6.hostname, '[fe8::1]');
+});
+
+test('inspectSite enforces timeout across stalled response bodies and decodes &amp; in Google Fonts links', async () => {
+  const srv = await startFixtureServer({
+    '/stall': (_req, res) => {
+      res.writeHead(200, { 'content-type': 'text/html' });
+      res.write('<html><body>partial');
+    },
+    '/amp-fonts': (_req, res) => {
+      res.writeHead(200, { 'content-type': 'text/html' });
+      res.end(
+        '<html><head>' +
+          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&amp;family=Newsreader:wght@400;500&amp;display=swap" />' +
+          '<meta name="description" content="Linear meta test" />' +
+          '</head><body><h1>Fonts</h1></body></html>'
+      );
+    },
+  });
+
+  try {
+    await assert.rejects(
+      () => inspectSite(`${srv.baseUrl}/stall`, { allowLocal: true, timeoutMs: 120 }),
+      /abort|timed out|timeout/i
+    );
+
+    const report = await inspectSite(`${srv.baseUrl}/amp-fonts`, { allowLocal: true });
+    assert.equal(report.ok, true);
+    assert.deepEqual(report.typography.googleFonts, ['Inter', 'Newsreader']);
+    assert.equal(report.description, 'Linear meta test');
+  } finally {
+    await srv.close();
+  }
 });
 
 test('fetchSiteBundle blocks HTTP redirects pointing to loopback when allowLocal is false', async () => {

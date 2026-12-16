@@ -1,7 +1,11 @@
 import path from 'node:path';
 
+function normalizeLf(text) {
+  return text.replace(/\r?\n/g, '\n');
+}
+
 function stripFrontmatter(markdown) {
-  return markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, '').trimStart();
+  return normalizeLf(markdown).replace(/^---\n[\s\S]*?\n---\n*/, '').trimStart();
 }
 
 export function buildSlashCommand(skillText) {
@@ -22,16 +26,16 @@ function buildCursorRule(rulesText) {
     'alwaysApply: true',
     '---',
     '',
-    rulesText.trimStart(),
+    normalizeLf(rulesText).trimStart(),
   ].join('\n');
 }
 
 function buildWindsurfRule(rulesText) {
-  return ['---', 'trigger: always_on', '---', '', rulesText.trimStart()].join('\n');
+  return ['---', 'trigger: always_on', '---', '', normalizeLf(rulesText).trimStart()].join('\n');
 }
 
 function buildCopilotInstructions(rulesText) {
-  return ['---', 'applyTo: "**"', '---', '', rulesText.trimStart()].join('\n');
+  return ['---', 'applyTo: "**"', '---', '', normalizeLf(rulesText).trimStart()].join('\n');
 }
 
 function buildCopilotPrompt(skillText) {

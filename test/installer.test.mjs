@@ -146,3 +146,23 @@ test('rejects unknown platform targets', () => {
     /Unknown install target/i
   );
 });
+
+test('refuses to corrupt file when an orphaned design-scout marker exists', () => {
+  const tmp = makeTempDir('ds-inst-orphan-');
+  const homeDir = path.join(tmp, 'home');
+  const skillDir = makeFixtureSkillDir(tmp);
+  const claudeMd = path.join(homeDir, '.claude', 'CLAUDE.md');
+  fs.mkdirSync(path.dirname(claudeMd), { recursive: true });
+  const broken = '# User Notes\n<!-- design-scout:start -->\nImportant custom rules\n';
+  fs.writeFileSync(claudeMd, broken, 'utf8');
+
+  try {
+    assert.throws(
+      () => installDesignScout({ targets: ['claude'], homeDir, skillDir, skipLink: true }),
+      /malformed|unmatched|marker/i
+    );
+    assert.equal(fs.readFileSync(claudeMd, 'utf8'), broken);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});

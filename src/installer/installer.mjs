@@ -18,7 +18,8 @@ function writeFileEnsured(targetPath, content) {
 
 function upsertManagedBlock(filePath, blockBody) {
   if (!fs.existsSync(filePath)) {
-    const inner = `${START_MARKER}\n${blockBody.trimEnd()}\n${END_MARKER}`;
+    const normalized = blockBody.trimEnd().replace(/\r?\n/g, '\n');
+    const inner = `${START_MARKER}\n${normalized}\n${END_MARKER}`;
     writeFileEnsured(filePath, `${inner}\n`);
     return;
   }
@@ -31,7 +32,13 @@ function upsertManagedBlock(filePath, blockBody) {
   const startIdx = existing.indexOf(START_MARKER);
   const endIdx = existing.indexOf(END_MARKER);
 
-  if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
+  if ((startIdx !== -1) !== (endIdx !== -1) || (startIdx !== -1 && endIdx <= startIdx)) {
+    throw new Error(
+      `Malformed or unmatched design-scout managed marker in "${filePath}". Repair the file manually before re-running install.`
+    );
+  }
+
+  if (startIdx !== -1 && endIdx !== -1) {
     const updated =
       existing.slice(0, startIdx) +
       inner +

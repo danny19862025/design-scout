@@ -22,6 +22,14 @@ function getPackageVersion() {
   return pkg.version;
 }
 
+function requireFlagValue(argv, index, flagName) {
+  const next = argv[index + 1];
+  if (next === undefined || next === '' || next.startsWith('--')) {
+    throw new Error(`Missing value for ${flagName}.`);
+  }
+  return next;
+}
+
 function parseArgs(argv) {
   const positional = [];
   const flags = {
@@ -46,11 +54,24 @@ function parseArgs(argv) {
     else if (token === '--skip-link') flags.skipLink = true;
     else if (token === '--help' || token === '-h') flags.help = true;
     else if (token === '--version' || token === '-v') flags.version = true;
-    else if (token === '--project') flags.projectDir = argv[++i] ?? null;
-    else if (token === '--category') flags.category = argv[++i] ?? null;
-    else if (token === '--mood') flags.mood = argv[++i] ?? null;
-    else if (token === '--timeout') flags.timeoutSec = Number(argv[++i]);
-    else if (PLATFORM_BY_FLAG.has(token)) flags.targets.push(PLATFORM_BY_FLAG.get(token));
+    else if (token === '--project') {
+      flags.projectDir = requireFlagValue(argv, i, '--project');
+      i += 1;
+    } else if (token === '--category') {
+      flags.category = requireFlagValue(argv, i, '--category');
+      i += 1;
+    } else if (token === '--mood') {
+      flags.mood = requireFlagValue(argv, i, '--mood');
+      i += 1;
+    } else if (token === '--timeout') {
+      const raw = requireFlagValue(argv, i, '--timeout');
+      i += 1;
+      const parsed = Number(raw);
+      if (!Number.isFinite(parsed) || parsed <= 0) {
+        throw new Error(`Invalid value "${raw}" for --timeout. Expected a positive number of seconds.`);
+      }
+      flags.timeoutSec = parsed;
+    } else if (PLATFORM_BY_FLAG.has(token)) flags.targets.push(PLATFORM_BY_FLAG.get(token));
     else if (token.startsWith('--')) throw new Error(`Unknown flag: "${token}". Run \`design-scout --help\`.`);
     else positional.push(token);
   }

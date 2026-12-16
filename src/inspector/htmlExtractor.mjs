@@ -1,8 +1,8 @@
 function decodeEntities(text) {
   return text
-    .replace(/&amp;/g, '&')
+    .replace(/&#x26;|&#38;|&amp;/gi, '&')
     .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
+    .replace(/&#39;|&apos;/g, "'")
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&mdash;/g, '—')
@@ -15,13 +15,20 @@ function stripTags(html) {
   return decodeEntities(html.replace(/<[^>]+>/g, ' '));
 }
 
-function extractMeta(html, name) {
-  const pattern = new RegExp(
-    `<meta\\b[^>]*?(?:name|property)=["']${name}["'][^>]*?content=["']([^"']+)["'][^>]*?>|<meta\\b[^>]*?content=["']([^"']+)["'][^>]*?(?:name|property)=["']${name}["'][^>]*?>`,
-    'i'
-  );
-  const match = pattern.exec(html);
-  return match ? decodeEntities(match[1] || match[2]) : null;
+function extractMetaMap(html) {
+  const meta = new Map();
+  for (const match of html.matchAll(/<meta\b[^>]*>/gi)) {
+    const tag = match[0];
+    const keyMatch = /\b(?:name|property)=["']([^"']+)["']/i.exec(tag);
+    const valMatch = /\bcontent=["']([^"']+)["']/i.exec(tag);
+    if (keyMatch && valMatch) {
+      const key = keyMatch[1].toLowerCase().trim();
+      if (!meta.has(key)) {
+        meta.set(key, decodeEntities(valMatch[1]));
+      }
+    }
+  }
+  return meta;
 }
 
 function parseGoogleFontsUrl(href) {
@@ -42,19 +49,19 @@ function parseGoogleFontsUrl(href) {
 function extractStylesheetLinks(html, baseUrl) {
   const stylesheetUrls = [];
   const googleFonts = new Set();
-  const linkRegex = /<link\b[^>]*>/gi;
 
-  for (const match of html.matchAll(linkRegex)) {
+  for (const match of html.matchAll(/<link\b[^>]*>/gi)) {
     const tag = match[0];
     if (!/rel=["'][^"']*stylesheet[^"']*["']/i.test(tag)) continue;
     const hrefMatch = /href=["']([^"']+)["']/i.exec(tag);
     if (!hrefMatch) continue;
 
     try {
-      const resolved = new URL(hrefMatch[1], baseUrl).href;
-      stylesheetUrls.push(resolved);
-      if (resolved.includes('fonts.googleapis.com')) {
-        for (const fam of parseGoogleFontsUrl(resolved)) {
+      const decodedHref = decodeEntities(hrefMatch[1]);
+      const resolved = new URL(decodedHref, baseUrl);
+      stylesheetUrls.push(resolved.href);
+      if (resolved.hostname === 'fonts.googleapis.com') {
+        for (const fam of parseGoogleFontsUrl(resolved.href)) {
           googleFonts.add(fam);
         }
       }
@@ -87,8 +94,9 @@ function detectLibraries(html) {
 export function extractHtmlDna(html, baseUrl) {
   const titleMatch = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
   const title = titleMatch ? decodeEntities(titleMatch[1]) : null;
-  const description = extractMeta(html, 'description') ?? extractMeta(html, 'og:description');
-  const themeColor = extractMeta(html, 'theme-color');
+  const metaMap = extractMetaMap(html);
+  const description = metaMap.get('description') ?? metaMap.get('og:description') ?? null;
+  const themeColor = metaMap.get('theme-color') ?? null;
 
   const { stylesheetUrls, googleFonts } = extractStylesheetLinks(html, baseUrl);
 

@@ -134,3 +134,20 @@ test('CLI install and uninstall work end-to-end with real repo SKILL.md and refe
     fs.rmSync(tmpProject, { recursive: true, force: true });
   }
 });
+
+test('CLI rejects missing flag values and invalid --timeout values cleanly', async () => {
+  for (const args of [
+    ['uninstall', '--project'],
+    ['install', '--project', '--claude'],
+    ['scout', 'saas', '--category'],
+    ['scout', 'saas', '--mood', '--json'],
+    ['inspect', 'https://example.com', '--timeout'],
+    ['inspect', 'https://example.com', '--timeout', '-5'],
+    ['inspect', 'https://example.com', '--timeout', 'abc'],
+  ]) {
+    const cap = createCaptureIo();
+    const code = await runCli(args, cap.io);
+    assert.equal(code, 1, `expected exit 1 for ${args.join(' ')}`);
+    assert.match(cap.getErr(), /Error:/);
+  }
+});
