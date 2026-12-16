@@ -180,7 +180,13 @@ function requestPinned(safeUrl, resolved, headers, maxBytes, timeoutMs) {
       path: `${safeUrl.pathname}${safeUrl.search}`,
       method: 'GET',
       headers,
-      lookup: (_host, _opts, cb) => cb(null, resolved.address, resolved.family),
+      lookup: (_host, opts, cb) => {
+        if (opts && opts.all) {
+          cb(null, [{ address: resolved.address, family: resolved.family }]);
+        } else {
+          cb(null, resolved.address, resolved.family);
+        }
+      },
     };
     if (isHttps && !net.isIP(rawHost)) {
       requestOptions.servername = rawHost;

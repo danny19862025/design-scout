@@ -91,6 +91,14 @@ test('inspectSite enforces timeout across stalled response bodies and decodes &a
     assert.equal(report.ok, true);
     assert.deepEqual(report.typography.googleFonts, ['Inter', 'Newsreader']);
     assert.equal(report.description, 'Linear meta test');
+
+    const { port } = new URL(srv.baseUrl);
+    const hostnameReport = await inspectSite(`http://fixture.test:${port}/amp-fonts`, {
+      allowLocal: true,
+      lookup: async () => [{ address: '127.0.0.1', family: 4 }],
+    });
+    assert.equal(hostnameReport.ok, true);
+    assert.deepEqual(hostnameReport.typography.googleFonts, ['Inter', 'Newsreader']);
   } finally {
     await srv.close();
   }
