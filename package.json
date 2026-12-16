@@ -1,0 +1,30 @@
+{
+  "name": "design-scout",
+  "version": "1.0.0",
+  "description": "Cross-platform AI skill and zero-dependency CLI that deep-searches curated web galleries, extracts live reference site design DNA, audits AI slop, and transforms generic sites into agency-grade designs.",
+  "type": "module",
+  "bin": {
+    "design-scout": "./bin/design-scout.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "ai-skill",
+    "agent-skills",
+    "web-design",
+    "design-system",
+    "anti-slop",
+    "claude-code",
+    "antigravity",
+    "codex",
+    "cursor",
+    "windsurf",
+    "copilot",
+    "gemini-cli"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
