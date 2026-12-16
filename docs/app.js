@@ -206,6 +206,39 @@ function initStaticCopyButtons() {
   }
 }
 
+function initThemeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  const root = document.documentElement;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+  const syncButton = (isDark) => {
+    btn.setAttribute('aria-pressed', String(isDark));
+    btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', isDark ? '#101312' : '#ecede9');
+    }
+  };
+
+  syncButton(root.getAttribute('data-theme') === 'dark');
+
+  btn.addEventListener('click', () => {
+    const nextDark = root.getAttribute('data-theme') !== 'dark';
+    if (nextDark) {
+      root.setAttribute('data-theme', 'dark');
+    } else {
+      root.removeAttribute('data-theme');
+    }
+    try {
+      localStorage.setItem('design-scout-theme', nextDark ? 'dark' : 'light');
+    } catch {
+      // Storage may be unavailable in restricted contexts.
+    }
+    syncButton(nextDark);
+  });
+}
+
+initThemeToggle();
 initSpecimenTabs();
 initGalleryGrid();
 initPlatformHub();

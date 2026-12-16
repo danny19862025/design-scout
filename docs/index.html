@@ -17,6 +17,19 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('design-scout-theme');
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#101312');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -39,7 +52,22 @@
           <a href="#pipeline">Pipeline</a>
           <a href="#comparison">Slop Audit</a>
           <a href="#platforms">Platforms</a>
-          <a href="#cli">CLI</a>
+          <a href="#how-to-use">How to Use</a>
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+            title="Toggle color theme"
+          >
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
           <a
             href="https://github.com/danny19862025/design-scout"
             class="nav-cta"
@@ -363,6 +391,38 @@
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+      <section class="section section-alt" id="how-to-use">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker">How to Use</p>
+            <h2>Type <code>/design-scout</code> and watch your agent work</h2>
+            <p class="section-intro">
+              Once installed, invoke the slash command in Claude Code, Antigravity, Grok CLI,
+              OpenCode, Windsurf, Cline, or Copilot Chat&mdash;or mention <code>design-scout</code>
+              in Codex, Cursor, and Gemini CLI.
+            </p>
+          </div>
+
+          <div class="usage-prompt-bar">
+            <span class="usage-prompt-label">Prompt</span>
+            <code id="usage-prompt-cmd">/design-scout redesign my landing page</code>
+            <button type="button" class="copy-btn" data-copy-target="usage-prompt-cmd">Copy</button>
+          </div>
+
+          <figure class="demo-figure">
+            <img
+              src="./assets/how-to-use.gif"
+              alt="Animated walkthrough showing typing /design-scout redesign my landing page, auditing AI slop (89/100 Grade F), scouting curated galleries, inspecting live CSS DNA from zed.dev and ghostty.org, and shipping a Grade A 0/100 redesign."
+              width="960"
+              height="540"
+              loading="lazy"
+            />
+            <figcaption>
+              End-to-end <code>/design-scout</code> workflow: trigger slash command &rarr; strict slop audit &rarr; live gallery scouting &amp; CSS DNA extraction &rarr; Grade A rebuild.
+            </figcaption>
+          </figure>
         </div>
       </section>
     </main>

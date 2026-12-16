@@ -6,6 +6,8 @@ Zero external npm dependencies. Zero extra API keys. Works on **Claude Code, Ant
 
 **Website:** [https://danny19862025.github.io/design-scout/](https://danny19862025.github.io/design-scout/)
 
+![DesignScout /design-scout walkthrough](docs/assets/how-to-use.gif)
+
 ---
 
 ## Why DesignScout?
