@@ -8,13 +8,14 @@ function stripFrontmatter(markdown) {
   return normalizeLf(markdown).replace(/^---\n[\s\S]*?\n---\n*/, '').trimStart();
 }
 
-export function buildSlashCommand(skillText) {
+export function buildSlashCommand(skillText, refPrefix = '../skills/design-scout/references/') {
+  const body = stripFrontmatter(skillText).replaceAll('./references/', refPrefix);
   return [
     '---',
     'description: Deep-search live high-craft web designs, inspect their real CSS/font/color DNA, audit AI slop, and rebuild the UI to agency quality',
     '---',
     '',
-    stripFrontmatter(skillText),
+    body,
   ].join('\n');
 }
 
@@ -39,13 +40,14 @@ function buildCopilotInstructions(rulesText) {
 }
 
 function buildCopilotPrompt(skillText) {
+  const body = stripFrontmatter(skillText).replaceAll('./references/', 'references/');
   return [
     '---',
     'mode: agent',
     'description: Deep-search live high-craft web designs, inspect their real CSS/font/color DNA, audit AI slop, and rebuild the UI to agency quality',
     '---',
     '',
-    stripFrontmatter(skillText),
+    body,
   ].join('\n');
 }
 

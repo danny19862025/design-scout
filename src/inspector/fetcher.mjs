@@ -8,7 +8,7 @@ const MAX_REDIRECTS = 5;
 const MAX_HTML_BYTES = 2 * 1024 * 1024;
 const MAX_CSS_BYTES = 512 * 1024;
 const MAX_STYLESHEETS = 6;
-const USER_AGENT = 'DesignScout/1.0 (+https://github.com/design-scout/design-scout)';
+const USER_AGENT = 'DesignScout/1.0 (+https://github.com/danny19862025/design-scout)';
 
 function isPrivateIpv4Octets(a, b, c) {
   if (a === 0 || a === 10 || a === 127) return true;

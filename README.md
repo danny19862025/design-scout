@@ -30,10 +30,18 @@ Prompt-only UI skills rely purely on model memory—which is why AI coding agent
 ## Quick Start (One-Command Multi-Platform Install)
 
 ```bash
-git clone <your-repo-url>/design-scout.git
+git clone https://github.com/danny19862025/design-scout.git
 cd design-scout
 
 # Install globally across all 11 AI platforms at once
+node bin/design-scout.mjs install
+```
+
+### Windows (PowerShell) Quick Start
+
+```powershell
+git clone https://github.com/danny19862025/design-scout.git
+Set-Location design-scout
 node bin/design-scout.mjs install
 ```
 
@@ -80,6 +88,9 @@ node bin/design-scout.mjs uninstall
 ## Step-by-Step Installation Guide by Platform
 
 Every platform supports both **Automated CLI Install** (recommended) and **Manual Copy-Paste Install**. See [docs/PLATFORMS.md](docs/PLATFORMS.md) for troubleshooting, verification checks, and shared-file notes.
+
+> **Manual Copy-Paste Note (Applies to All Platforms Below):**
+> Whenever you copy `skills/design-scout/` manually instead of running `node bin/design-scout.mjs install`, make sure you copy **both** `SKILL.md` **and** the entire `references/` folder (`galleries.md`, `slop-rubric.md`, `synthesis-playbook.md`), and replace `{{CLI_CMD}}` inside your copied `SKILL.md` with `design-scout` (if you ran `npm link`) or `node "/abs/path/to/design-scout/bin/design-scout.mjs"`.
 
 ### 1. Claude Code
 
