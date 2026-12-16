@@ -4,6 +4,8 @@
 
 Zero external npm dependencies. Zero extra API keys. Works on **Claude Code, Antigravity, OpenAI Codex CLI, xAI Grok CLI, Gemini CLI, Cursor, Windsurf, GitHub Copilot, OpenCode, Cline & Roo Code**, and any tool supporting the **Open Agent Skills** (`agentskills.io`) specification.
 
+**Website:** [https://danny19862025.github.io/design-scout/](https://danny19862025.github.io/design-scout/)
+
 ---
 
 ## Why DesignScout?

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DesignScout — Live Internet Design Scouting &amp; Anti-Slop Skill for 11 AI Platforms</title>
+    <meta
+      name="description"
+      content="Zero-dependency CLI and portable Agent Skill that scouts real award-winning websites, extracts their CSS/font/color DNA, audits AI slop, and rebuilds generic interfaces to agency craft across 11 AI platforms."
+    />
+    <meta name="theme-color" content="#ecede9" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="DesignScout home">
+          <svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="6" fill="#1B4D3E" />
+            <path
+              d="M9 13V9H13M19 9H23V13M23 19V23H19M13 23H9V19"
+              stroke="#F7F7F4"
+              stroke-width="1.75"
+              stroke-linecap="square"
+            />
+            <rect x="13" y="13" width="6" height="6" stroke="#A7D7C5" stroke-width="1.5" />
+          </svg>
+          <span class="brand-name">DesignScout</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#pipeline">Pipeline</a>
+          <a href="#comparison">Slop Audit</a>
+          <a href="#platforms">Platforms</a>
+          <a href="#cli">CLI</a>
+          <a
+            href="https://github.com/danny19862025/design-scout"
+            class="nav-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Open Agent Skill &middot; Zero-Dependency Node.js CLI &middot; 11 AI Platforms</p>
+            <h1>
+              Stop shipping AI-slop sites.<br />
+              <em>Scout real craft</em> from the live web.
+            </h1>
+            <p class="hero-lead">
+              DesignScout pairs Claude Code, Antigravity, Codex, Cursor, and 7 more AI agents with a
+              local CLI that searches curated galleries, inspects real CSS/font/color DNA from live
+              websites, and audits AI clichés before you ship.
+            </p>
+
+            <div class="install-bar" role="region" aria-label="Quick install command">
+              <code id="hero-install-cmd">git clone https://github.com/danny19862025/design-scout.git &amp;&amp; cd design-scout &amp;&amp; node bin/design-scout.mjs install</code>
+              <button type="button" class="copy-btn" data-copy-target="hero-install-cmd">Copy</button>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#platforms" class="btn-primary">Install for your platform</a>
+              <a
+                href="https://github.com/danny19862025/design-scout#readme"
+                class="btn-secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read full documentation
+              </a>
+            </div>
+
+            <dl class="hero-facts">
+              <div>
+                <dt>Dependencies</dt>
+                <dd>0 npm packages</dd>
+              </div>
+              <div>
+                <dt>Platforms</dt>
+                <dd>11 AI agents</dd>
+              </div>
+              <div>
+                <dt>Galleries</dt>
+                <dd>10 curated sources</dd>
+              </div>
+              <div>
+                <dt>API Keys</dt>
+                <dd>None required</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="specimen-shell" aria-label="Interactive DesignScout CLI output specimen">
+            <div class="specimen-topbar">
+              <div class="specimen-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-amber"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="specimen-tabs" role="tablist" aria-label="CLI command specimens">
+                <button type="button" role="tab" aria-selected="true" class="specimen-tab is-active" data-specimen="inspect">
+                  inspect
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="specimen-tab" data-specimen="audit">
+                  audit
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="specimen-tab" data-specimen="scout">
+                  scout
+                </button>
+              </div>
+              <span class="specimen-badge" id="specimen-badge">Live DNA Brief</span>
+            </div>
+
+            <div class="specimen-cmd-row">
+              <span class="prompt-glyph" aria-hidden="true">$</span>
+              <code id="specimen-cmd">design-scout inspect https://zed.dev https://ghostty.org</code>
+            </div>
+
+            <div class="specimen-body" id="specimen-body" aria-live="polite"></div>
+
+            <div class="specimen-footer">
+              <span>Verbatim output from real local execution &mdash; this page was built using DesignScout.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="comparison">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker">Why memory-only prompts fail</p>
+            <h2>Replace both purple-glow slop and generic anti-slop templates</h2>
+            <p class="section-intro">
+              Without live scouting, models either emit purple-cyan gradients and glow orbs or fall
+              into a second cliché. DesignScout audits concrete defects and grounds every palette,
+              typeface, and layout ratio in verified websites inspected during your session.
+            </p>
+          </div>
+
+          <div class="compare-grid">
+            <article class="compare-card compare-before">
+              <header class="compare-header">
+                <span class="compare-label">Before &middot; Typical AI Output</span>
+                <span class="score-pill score-fail">Slop Score 89 / F</span>
+              </header>
+              <div class="mock-slop" aria-label="Wireframe diagram of common AI-slop hero defects">
+                <span class="mock-slop-badge">Pill badge + sparkle icon</span>
+                <p class="mock-slop-title">Gradient-clipped hype headline</p>
+                <p class="mock-slop-sub">
+                  Centered violet-to-cyan wash, blurred background orbs, generic copy, and three identical cards.
+                </p>
+                <div class="mock-slop-cards">
+                  <span>Card 1</span>
+                  <span>Card 2</span>
+                  <span>Card 3</span>
+                </div>
+              </div>
+              <ul class="defect-list">
+                <li><code>purple-gradient-slop</code> Generic indigo-to-cyan hero wash</li>
+                <li><code>gradient-text-slop</code> Low-contrast clipped gradient heading</li>
+                <li><code>blurred-orb-blob</code> Decorative background blur orbs</li>
+                <li><code>hype-copy-slop</code> Empty marketing buzzwords &amp; unverified claims</li>
+                <li><code>catchall-transition</code> Unscoped transitions &amp; idle pulse loops</li>
+              </ul>
+            </article>
+
+            <article class="compare-card compare-after">
+              <header class="compare-header">
+                <span class="compare-label">After &middot; Grounded via DesignScout</span>
+                <span class="score-pill score-pass">Slop Score 0 / A</span>
+              </header>
+              <div class="mock-craft" aria-label="Example of reference-grounded editorial design">
+                <p class="mock-craft-kicker">Extracted from zed.dev + ghostty.org + localcan.com</p>
+                <p class="mock-craft-title">Quiet surfaces. Real typographic scale.</p>
+                <p class="mock-craft-sub">
+                  Mineral-paper neutral ramp, one high-contrast forest accent, explicit transitions,
+                  and a real product specimen instead of filler orbs.
+                </p>
+                <div class="mock-swatches">
+                  <span><i style="background:#ECEDE9"></i>#ECEDE9</span>
+                  <span><i style="background:#F7F7F4"></i>#F7F7F4</span>
+                  <span><i style="background:#151816"></i>#151816</span>
+                  <span><i style="background:#1B4D3E"></i>#1B4D3E</span>
+                </div>
+              </div>
+              <ul class="craft-list">
+                <li><strong>Verified references:</strong> Real CSS tokens extracted via <code>inspect</code></li>
+                <li><strong>Neutral discipline:</strong> One tinted ramp + 1 accent &ge; 4.5:1 contrast</li>
+                <li><strong>Type hierarchy:</strong> 2 intentional families, weights 400&ndash;600, fluid scale</li>
+                <li><strong>Concrete copy:</strong> Zero hype clichés, zero fabricated SOC2/SLA stats</li>
+                <li><strong>Strict verification:</strong> Re-audited with <code>audit --strict</code> (exit 0)</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="pipeline">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker">5-Phase Execution Contract</p>
+            <h2>How your AI agent works when DesignScout is installed</h2>
+            <p class="section-intro">
+              Whether redesigning an existing repository or building a new landing page from scratch,
+              the skill enforces five deterministic stages before touching UI code.
+            </p>
+          </div>
+
+          <ol class="phase-grid">
+            <li class="phase-card">
+              <span class="phase-num">Phase 1</span>
+              <h3>Audit &amp; Diagnose</h3>
+              <p>
+                Runs <code>design-scout audit --strict</code> on existing frontends to pinpoint
+                every visual, copy, typography, and motion smell by exact file and line.
+              </p>
+            </li>
+            <li class="phase-card">
+              <span class="phase-num">Phase 2</span>
+              <h3>Deep Live Scouting</h3>
+              <p>
+                Generates domain-aware search queries with <code>design-scout scout</code> and runs
+                live searches across 10 curated galleries to shortlist 3&ndash;5 verified URLs.
+              </p>
+            </li>
+            <li class="phase-card">
+              <span class="phase-num">Phase 3</span>
+              <h3>Live DNA Extraction</h3>
+              <p>
+                Runs <code>design-scout inspect</code> to fetch live HTML and stylesheets, extracting
+                real fonts, custom properties, color frequencies, container widths, radii, and shadows.
+              </p>
+            </li>
+            <li class="phase-card">
+              <span class="phase-num">Phase 4</span>
+              <h3>Original Design Spec</h3>
+              <p>
+                Synthesizes craft principles from 2&ndash;3 complementary references into a concise
+                token spec for your product&mdash;never cloning brand copy, marks, or 1:1 layouts.
+              </p>
+            </li>
+            <li class="phase-card phase-card-wide">
+              <span class="phase-num">Phase 5</span>
+              <h3>Rebuild &amp; Strict Verification</h3>
+              <p>
+                Implements the redesigned interface in your existing stack (React, Next.js, Tailwind,
+                Vue, Svelte, or plain HTML/CSS), re-runs <code>audit --strict</code> until Grade A,
+                and verifies desktop and mobile builds.
+              </p>
+            </li>
+          </ol>
+
+          <div class="gallery-strip">
+            <div class="gallery-strip-head">
+              <h3>10 Curated Live Scouting Sources</h3>
+              <p>Targeted automatically by <code>design-scout scout</code> based on your product category and mood.</p>
+            </div>
+            <div class="gallery-grid" id="gallery-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="platforms">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker">11 Supported AI Coding Platforms</p>
+            <h2>Install globally in one command, or pick your exact tools</h2>
+            <p class="section-intro">
+              Every target receives <code>SKILL.md</code>, all three progressive-disclosure playbooks
+              in <code>references/</code>, always-on anti-slop rules inside safe managed blocks, and
+              native <code>/design-scout</code> commands where supported.
+            </p>
+          </div>
+
+          <div class="platform-hub">
+            <div class="platform-list" id="platform-list" role="tablist" aria-label="Select AI platform"></div>
+            <div class="platform-detail" id="platform-detail" role="tabpanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="cli">
+        <div class="container">
+          <div class="section-head">
+            <p class="section-kicker">Zero-Dependency CLI &amp; Safety Architecture</p>
+            <h2>Built purely on Node.js 18+ built-ins</h2>
+            <p class="section-intro">
+              No <code>npm install</code>, no Chromium downloads, no third-party API keys. Safe for
+              local machines, CI pipelines, and terminal-only coding agents.
+            </p>
+          </div>
+
+          <div class="cli-grid">
+            <div class="cli-card">
+              <h3>CLI Command Reference</h3>
+              <dl class="cmd-list">
+                <div>
+                  <dt><code>design-scout install [flags] [--project &lt;dir&gt;]</code></dt>
+                  <dd>Installs globally across all 11 platforms or project-scoped for git team sharing.</dd>
+                </div>
+                <div>
+                  <dt><code>design-scout uninstall [flags] [--project &lt;dir&gt;]</code></dt>
+                  <dd>Removes only DesignScout files and managed blocks while preserving personal rules and EOLs.</dd>
+                </div>
+                <div>
+                  <dt><code>design-scout scout "&lt;topic&gt;" [--category] [--mood]</code></dt>
+                  <dd>Builds targeted live gallery search plans across 8 categories and 6 moods.</dd>
+                </div>
+                <div>
+                  <dt><code>design-scout inspect &lt;url&gt; [...] [--allow-local] [--json]</code></dt>
+                  <dd>Extracts typography, CSS custom properties, color ramps, radii, shadows, and stack hints.</dd>
+                </div>
+                <div>
+                  <dt><code>design-scout audit [dir] [--strict] [--json]</code></dt>
+                  <dd>Scans HTML/CSS/JSX/TSX/Vue/Svelte/Astro files for AI-slop tells; exits 1 on failure.</dd>
+                </div>
+                <div>
+                  <dt><code>design-scout platforms</code></dt>
+                  <dd>Lists all 11 supported platform flags and artifact summaries.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="cli-card">
+              <h3>Engineering &amp; Safety Guardrails</h3>
+              <ul class="guardrail-list">
+                <li>
+                  <strong>SSRF &amp; DNS-Rebinding Protection:</strong> Validates IPv4/IPv6 hextets,
+                  blocks loopback, RFC1918, link-local, NAT64, and embedded-IPv4 ranges across every
+                  3xx redirect, and pins connect-time DNS resolution unless <code>--allow-local</code>
+                  is explicitly passed.
+                </li>
+                <li>
+                  <strong>Bounded Fetches &amp; Bot Respect:</strong> Enforces full body-read timeouts
+                  (default 10s), max 5 redirects, 2 MB HTML cap, and 6 external CSS sheets. Surfaces
+                  HTTP 403/429 or Cloudflare challenges cleanly without attempting bypasses.
+                </li>
+                <li>
+                  <strong>Safe Managed Blocks:</strong> Shared files (<code>CLAUDE.md</code>,
+                  <code>AGENTS.md</code>, <code>GEMINI.md</code>, <code>GROK.md</code>) are updated
+                  strictly inside <code>&lt;!-- design-scout:start --&gt;</code> markers and refuse
+                  to corrupt malformed files.
+                </li>
+                <li>
+                  <strong>Principles Over Plagiarism:</strong> Enforces extracting structural cadence,
+                  contrast ratios, and typography pairing discipline&mdash;never copying brand marks,
+                  copy, or 1:1 layouts.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <strong>DesignScout</strong>
+          <span>MIT License &middot; Node.js 18+ &middot; Zero external dependencies</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/danny19862025/design-scout" target="_blank" rel="noopener noreferrer">Repository</a>
+          <a href="https://github.com/danny19862025/design-scout#readme" target="_blank" rel="noopener noreferrer">README</a>
+          <a href="https://github.com/danny19862025/design-scout/blob/main/docs/PLATFORMS.md" target="_blank" rel="noopener noreferrer">Platform Guide</a>
+          <a href="https://github.com/danny19862025/design-scout/blob/main/skills/design-scout/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
