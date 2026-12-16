@@ -4,7 +4,7 @@
 
 Zero external npm dependencies. Zero extra API keys. Works on **Claude Code, Antigravity, OpenAI Codex CLI, xAI Grok CLI, Gemini CLI, Cursor, Windsurf, GitHub Copilot, OpenCode, Cline & Roo Code**, and any tool supporting the **Open Agent Skills** (`agentskills.io`) specification.
 
-**Website:** [https://danny19862025.github.io/design-scout/](https://danny19862025.github.io/design-scout/)
+**Website:** [https://danny19862025.github.io/design-scout/](https://danny19862025.github.io/design-scout/) · **Support:** [Buy Me a Coffee](https://buymeacoffee.com/danny1986)
 
 ![DesignScout /design-scout walkthrough](docs/assets/how-to-use.gif)
 
@@ -363,6 +363,14 @@ npm test
 ```
 
 Runs the full zero-dependency `node:test` suite covering query building, SSRF/redirect/bot-block inspection against a local HTTP fixture server, AI-slop auditing, 11-platform global + project install/uninstall idempotency, and end-to-end CLI commands.
+
+---
+
+## Support
+
+DesignScout is free and open-source with zero ads or tracking. If it helps your workflow, you can support ongoing development here:
+
+- [Buy Me a Coffee](https://buymeacoffee.com/danny1986)
 
 ---
 
