@@ -16,17 +16,36 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=3" />
     <script>
       (function () {
-        try {
-          var saved = localStorage.getItem('design-scout-theme');
-          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (dark) {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', '#101312');
+        var KEY = 'design-scout-theme';
+        function applyTheme(dark) {
+          var root = document.documentElement;
+          if (dark) root.setAttribute('data-theme', 'dark');
+          else root.removeAttribute('data-theme');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#101312' : '#ecede9');
+          var btn = document.getElementById('theme-toggle');
+          if (btn) {
+            btn.setAttribute('aria-pressed', String(dark));
+            btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+            var label = btn.querySelector('.theme-label');
+            if (label) label.textContent = dark ? 'Light' : 'Dark';
           }
+        }
+        window.__applyDesignScoutTheme = applyTheme;
+        window.__toggleDesignScoutTheme = function () {
+          var nextDark = document.documentElement.getAttribute('data-theme') !== 'dark';
+          applyTheme(nextDark);
+          try {
+            localStorage.setItem(KEY, nextDark ? 'dark' : 'light');
+          } catch (e) {}
+        };
+        try {
+          var saved = localStorage.getItem(KEY);
+          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          applyTheme(dark);
         } catch (e) {}
       })();
     </script>
@@ -57,16 +76,18 @@
             type="button"
             class="theme-toggle"
             id="theme-toggle"
+            onclick="window.__toggleDesignScoutTheme && window.__toggleDesignScoutTheme()"
             aria-label="Switch to dark theme"
-            title="Toggle color theme"
+            title="Toggle light/dark theme"
           >
-            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
-            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
             </svg>
+            <span class="theme-label">Dark</span>
           </button>
           <a
             href="https://github.com/danny19862025/design-scout"
@@ -465,6 +486,11 @@
       </div>
     </footer>
 
-    <script type="module" src="./app.js"></script>
+    <script>
+      if (window.__applyDesignScoutTheme) {
+        window.__applyDesignScoutTheme(document.documentElement.getAttribute('data-theme') === 'dark');
+      }
+    </script>
+    <script type="module" src="./app.js?v=3"></script>
   </body>
 </html>

@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --bg-canvas: #ecede9;
   --bg-surface: #f7f7f4;
   --bg-subtle: #e2e4df;
@@ -33,6 +34,7 @@
 }
 
 :root[data-theme='dark'] {
+  color-scheme: dark;
   --bg-canvas: #101312;
   --bg-surface: #171b19;
   --bg-subtle: #1f2522;
@@ -146,13 +148,16 @@ code {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
+  gap: 6px;
   height: 34px;
-  padding: 0;
+  padding: 0 11px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-hairline);
   background-color: var(--bg-surface);
   color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
   transition: color 180ms var(--ease), background-color 180ms var(--ease), border-color 180ms var(--ease);
 }
@@ -1244,6 +1249,15 @@ a:focus-visible {
 
   .nav-cta {
     padding: 7px 12px;
+  }
+
+  .theme-toggle {
+    width: 34px;
+    padding: 0;
+  }
+
+  .theme-label {
+    display: none;
   }
 
   .hero-facts {
