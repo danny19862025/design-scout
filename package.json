@@ -1,6 +1,6 @@
 {
   "name": "design-scout",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Cross-platform AI skill and zero-dependency CLI that deep-searches curated web galleries, extracts live reference site design DNA, audits AI slop, and transforms generic sites into agency-grade designs.",
   "type": "module",
   "bin": {

@@ -28,6 +28,15 @@ export const GALLERIES = [
     categories: ['saas', 'ai', 'devtool', 'agency', 'portfolio', 'finance'],
   },
   {
+    id: 'instalanding',
+    name: 'InstaLanding.ai',
+    url: 'https://instalanding.ai',
+    siteOperator: 'instalanding.ai',
+    catalogUrl: 'https://instalanding.ai/llms.txt',
+    strengths: 'Single-file HTML landing pages, design systems, and motion studies with agent-readable /llms.txt and /prompts.json catalog',
+    categories: ['saas', 'ai', 'devtool', 'agency', 'ecommerce', 'editorial', 'finance', 'portfolio'],
+  },
+  {
     id: 'awwwards',
     name: 'Awwwards',
     url: 'https://www.awwwards.com/websites/',

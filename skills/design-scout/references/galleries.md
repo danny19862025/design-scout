@@ -7,6 +7,7 @@ Use this catalog during **Phase 2 (Deep Live Internet Scouting)** to find real, 
 | Gallery | URL | Best Used For | Search Operator |
 |---|---|---|---|
 | **Godly** | https://godly.website | High-craft SaaS, AI tools, developer platforms, sharp kinetic typography, dark & light modern studios | `site:godly.website <topic>` |
+| **InstaLanding.ai** | https://instalanding.ai | Single-file HTML landing pages, design systems, and motion studies with agent-readable `/llms.txt` and `/prompts.json` catalog | `site:instalanding.ai <topic>` |
 | **Awwwards** | https://www.awwwards.com/websites/ | Site of the Day / Developer Award winners, art direction, experimental grids, editorial layouts | `site:awwwards.com/sites <topic>` |
 | **SiteInspire** | https://www.siteinspire.com | Swiss grids, architectural studios, cultural institutions, refined typography, timeless structure | `site:siteinspire.com <topic>` |
 | **Minimal Gallery** | https://minimal.gallery | Maximum restraint, calm whitespace, monochrome/warm neutral palettes, quiet navigation | `site:minimal.gallery <topic>` |
@@ -35,6 +36,11 @@ Do not pick 3 references that look identical. Pick **2 to 3 references with dist
   - `site:awwwards.com/sites "site of the day" ecommerce editorial`
   - `site:typewolf.com sans serif editorial pairing`
 - **Follow outbound live URLs:** When a gallery entry showcases a winning site, inspect the **actual live product/studio URL** (not only the gallery listing page) using `design-scout inspect <url>` so you extract the real stylesheets, custom properties, and fonts.
+
+## Agent-Readable Reference Catalogs (InstaLanding.ai)
+
+- `https://instalanding.ai/llms.txt` lists standalone single-file HTML landing pages, design systems (`/systems`), and motion studies (`/motion`) in a compact agent-readable index, alongside `/prompts.json`.
+- Pick 1–2 entries whose aesthetic direction fits the user's product, run `design-scout inspect <template-url>` to extract concrete CSS custom properties, typography scales, and easing curves, and synthesize those craft decisions into an original design for the user's product — never copy brand names, placeholder copy, or 1:1 layouts verbatim.
 
 ## Handling Blocked or JavaScript-Heavy Origins
 

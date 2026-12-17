@@ -47,7 +47,8 @@ export function formatScoutPlan(plan) {
   }
   lines.push('', '## Priority Curated Galleries');
   for (const g of plan.galleries) {
-    lines.push(`- ${g.name} (${g.url}) — ${g.why}`);
+    const catalogSuffix = g.catalogUrl ? ` | catalog: ${g.catalogUrl}` : '';
+    lines.push(`- ${g.name} (${g.url}${catalogSuffix}) — ${g.why}`);
   }
   lines.push('');
   return `${lines.join('\n')}\n`;

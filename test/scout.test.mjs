@@ -4,8 +4,13 @@ import { GALLERIES, VALID_CATEGORIES, VALID_MOODS } from '../src/scout/galleries
 import { buildScoutPlan } from '../src/scout/queryBuilder.mjs';
 
 test('registry exposes curated galleries and supported categories/moods', () => {
-  assert.ok(GALLERIES.length >= 8);
+  assert.ok(GALLERIES.length >= 11);
   assert.ok(GALLERIES.some((g) => g.siteOperator === 'godly.website'));
+  assert.ok(
+    GALLERIES.some(
+      (g) => g.siteOperator === 'instalanding.ai' && g.catalogUrl === 'https://instalanding.ai/llms.txt'
+    )
+  );
   assert.ok(GALLERIES.some((g) => g.siteOperator === 'awwwards.com'));
   assert.ok(GALLERIES.some((g) => g.siteOperator === 'siteinspire.com'));
   assert.ok(GALLERIES.some((g) => g.siteOperator === 'typewolf.com'));
@@ -24,6 +29,8 @@ test('generates targeted multi-gallery queries for a topic, category, and mood',
   assert.equal(plan.mood, 'dark-technical');
   assert.ok(plan.queries.length >= 6);
   assert.ok(plan.queries.some((q) => q.query.includes('site:godly.website')));
+  assert.ok(plan.queries.some((q) => q.query.includes('site:instalanding.ai')));
+  assert.ok(plan.galleries.some((g) => g.url === 'https://instalanding.ai' && g.catalogUrl === 'https://instalanding.ai/llms.txt'));
   assert.ok(plan.queries.some((q) => q.query.includes('site:awwwards.com')));
   assert.ok(plan.queries.some((q) => q.query.includes('site:siteinspire.com') || q.query.includes('site:minimal.gallery')));
   assert.ok(plan.queries.some((q) => q.query.includes('site:typewolf.com') || q.query.includes('site:fontsinuse.com')));

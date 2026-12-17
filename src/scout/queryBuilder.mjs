@@ -40,9 +40,10 @@ function extractCoreTerms(topic) {
 
 function selectGalleries(category) {
   const matching = GALLERIES.filter((g) => g.categories.includes(category));
-  return matching.slice(0, 6).map((g) => ({
+  return matching.slice(0, 7).map((g) => ({
     name: g.name,
     url: g.url,
+    ...(g.catalogUrl ? { catalogUrl: g.catalogUrl } : {}),
     why: g.strengths,
   }));
 }
@@ -74,6 +75,11 @@ export function buildScoutPlan(options = {}) {
       source: 'Godly',
       purpose: 'Contemporary high-craft layouts & motion references',
       query: `site:godly.website ${coreTerms} ${category}`,
+    },
+    {
+      source: 'InstaLanding.ai',
+      purpose: 'Single-file HTML landing pages, design systems & motion studies (catalog: https://instalanding.ai/llms.txt)',
+      query: `site:instalanding.ai ${coreTerms} ${mood}`,
     },
     {
       source: 'Awwwards',

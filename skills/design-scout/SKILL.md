@@ -43,7 +43,7 @@ Follow these phases in order. Do not jump straight to UI code.
   ```bash
   {{CLI_CMD}} scout "<product topic>" --category <saas|ai|devtool|agency|ecommerce|editorial|finance|portfolio> --mood <editorial|minimal|swiss|warm|dark-technical|luxury>
   ```
-- Execute **at least 3 to 5 live web searches** using your platform's web search tool across curated galleries (Godly, Awwwards, SiteInspire, Minimal Gallery, Mobbin, Lapa Ninja, Curated.design, Typewolf, Fonts In Use) and real category leaders. Read [references/galleries.md](./references/galleries.md) for domain-specific scouting tactics.
+- Execute **at least 3 to 5 live web searches** using your platform's web search tool across curated galleries (Godly, InstaLanding.ai, Awwwards, SiteInspire, Minimal Gallery, Mobbin, Lapa Ninja, Curated.design, Typewolf, Fonts In Use) and real category leaders. For single-file HTML landing page and motion references, you can also read `https://instalanding.ai/llms.txt` to shortlist verified URLs. Read [references/galleries.md](./references/galleries.md) for domain-specific scouting tactics.
 - Shortlist **3 to 5 verified live URLs** that fit this product's audience and character. Pick **2 to 3 complementary references**:
   1. **Layout & Pacing Reference** (section cadence, hero composition, whitespace ratio)
   2. **Typography & Palette Reference** (font pairing, neutral ramp, accent restraint)
