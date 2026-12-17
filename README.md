@@ -287,6 +287,7 @@ design-scout scout "Tokyo matcha ceramics studio" --category ecommerce --mood wa
 
 - **Categories:** `saas`, `ai`, `devtool`, `agency`, `ecommerce`, `editorial`, `finance`, `portfolio` *(auto-inferred if omitted)*
 - **Moods:** `editorial`, `minimal`, `swiss`, `warm`, `dark-technical`, `luxury` *(auto-selected from category if omitted)*
+- **Curated Galleries (11):** Godly, **[InstaLanding.ai](https://instalanding.ai)** *(with agent-readable `https://instalanding.ai/llms.txt` & `/prompts.json` single-file catalog)*, Awwwards, SiteInspire, Minimal Gallery, Mobbin, Lapa Ninja, Curated.design, Land-book, Typewolf, and Fonts In Use.
 
 ### 2. `inspect` — Extract Real CSS, Font, Color & Layout DNA from Live Sites
 
@@ -371,6 +372,12 @@ Runs the full zero-dependency `node:test` suite covering query building, SSRF/re
 DesignScout is free and open-source with zero ads or tracking. If it helps your workflow, you can support ongoing development here:
 
 - [Buy Me a Coffee](https://buymeacoffee.com/danny1986)
+
+---
+
+## Companion Tool: CleanReview
+
+Pair DesignScout's live UI research and frontend slop auditing with **[CleanReview](https://github.com/danny19862025/clean-review)** ([live website](https://danny19862025.github.io/clean-review/#companion)) for deterministic backend/code security scanning, anti-vibe-code cleanup, and automated typecheck/lint/build/test re-run loops across the same 11 AI coding platforms.
 
 ---
 
