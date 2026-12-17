@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=3" />
+    <link rel="stylesheet" href="./styles.css?v=4" />
     <script>
       (function () {
         var KEY = 'design-scout-theme';
@@ -144,7 +144,7 @@
               </div>
               <div>
                 <dt>Galleries</dt>
-                <dd>10 curated sources</dd>
+                <dd>11 curated sources</dd>
               </div>
               <div>
                 <dt>API Keys</dt>
@@ -283,7 +283,7 @@
               <h3>Deep Live Scouting</h3>
               <p>
                 Generates domain-aware search queries with <code>design-scout scout</code> and runs
-                live searches across 10 curated galleries to shortlist 3&ndash;5 verified URLs.
+                live searches across 11 curated galleries (including InstaLanding.ai) to shortlist 3&ndash;5 verified URLs.
               </p>
             </li>
             <li class="phase-card">
@@ -315,7 +315,7 @@
 
           <div class="gallery-strip">
             <div class="gallery-strip-head">
-              <h3>10 Curated Live Scouting Sources</h3>
+              <h3>11 Curated Live Scouting Sources</h3>
               <p>Targeted automatically by <code>design-scout scout</code> based on your product category and mood.</p>
             </div>
             <div class="gallery-grid" id="gallery-grid"></div>
@@ -426,22 +426,40 @@
             </p>
           </div>
 
-          <div class="usage-prompt-bar">
-            <span class="usage-prompt-label">Prompt</span>
-            <code id="usage-prompt-cmd">/design-scout redesign my landing page</code>
-            <button type="button" class="copy-btn" data-copy-target="usage-prompt-cmd">Copy</button>
+          <div class="usage-prompt-stack">
+            <div class="usage-prompt-bar">
+              <span class="usage-prompt-label">Prompt</span>
+              <code id="usage-prompt-cmd">/design-scout redesign my landing page</code>
+              <button type="button" class="copy-btn" data-copy-target="usage-prompt-cmd">Copy</button>
+            </div>
+            <div class="usage-prompt-bar">
+              <span class="usage-prompt-label">InstaLanding</span>
+              <code id="usage-prompt-insta">Use design-scout to scout Godly and InstaLanding.ai (/llms.txt), inspect CSS DNA, and rebuild without AI slop</code>
+              <button type="button" class="copy-btn" data-copy-target="usage-prompt-insta">Copy</button>
+            </div>
           </div>
 
           <figure class="demo-figure">
-            <img
-              src="./assets/how-to-use.gif"
-              alt="Animated walkthrough showing typing /design-scout redesign my landing page, auditing AI slop (89/100 Grade F), scouting curated galleries, inspecting live CSS DNA from zed.dev and ghostty.org, and shipping a Grade A 0/100 redesign."
-              width="960"
-              height="540"
-              loading="lazy"
-            />
+            <video
+              id="howto-video"
+              controls
+              preload="metadata"
+              playsinline
+              poster="./assets/how-to-use-poster.jpg"
+              width="1920"
+              height="1080"
+            >
+              <source src="./assets/how-to-use.mp4" type="video/mp4" />
+            </video>
+            <div class="chapter-bar" role="group" aria-label="Walkthrough video chapters">
+              <button type="button" class="chapter-btn is-active" data-time="0"><span>00:00</span> Overview</button>
+              <button type="button" class="chapter-btn" data-time="5"><span>00:05</span> Install</button>
+              <button type="button" class="chapter-btn" data-time="12"><span>00:12</span> In Your Agent</button>
+              <button type="button" class="chapter-btn" data-time="20"><span>00:20</span> Terminal CLI</button>
+              <button type="button" class="chapter-btn" data-time="28.5"><span>00:28</span> Summary</button>
+            </div>
             <figcaption>
-              End-to-end <code>/design-scout</code> workflow: trigger slash command &rarr; strict slop audit &rarr; live gallery scouting &amp; CSS DNA extraction &rarr; Grade A rebuild.
+              Full 34-second walkthrough: 11-platform installation, in-agent prompts with InstaLanding.ai <code>/llms.txt</code>, direct terminal CLI commands, and Grade A verification.
             </figcaption>
           </figure>
 
@@ -491,6 +509,6 @@
         window.__applyDesignScoutTheme(document.documentElement.getAttribute('data-theme') === 'dark');
       }
     </script>
-    <script type="module" src="./app.js?v=3"></script>
+    <script type="module" src="./app.js?v=4"></script>
   </body>
 </html>

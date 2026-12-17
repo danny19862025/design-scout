@@ -37,24 +37,25 @@ export const SPECIMENS = {
   },
   scout: {
     command: 'design-scout scout "developer observability CLI" --category devtool',
-    badge: '7 Live Queries',
+    badge: '8 Live Queries',
     lines: [
       { kind: 'heading', text: '# DesignScout Research Plan' },
-      { kind: 'meta', text: 'Category: devtool | Mood: dark-technical | Galleries: 10' },
+      { kind: 'meta', text: 'Category: devtool | Mood: dark-technical | Galleries: 11' },
       { kind: 'label', text: 'Generated Search Queries' },
       { kind: 'value', text: '1. [Godly] site:godly.website developer observability devtool' },
-      { kind: 'value', text: '2. [Awwwards] site:awwwards.com/sites observability dark-technical' },
-      { kind: 'value', text: '3. [SiteInspire] site:siteinspire.com observability precision' },
-      { kind: 'value', text: '4. [Minimal Gallery] site:minimal.gallery devtool observability' },
-      { kind: 'value', text: '5. [Typewolf] site:typewolf.com dark-technical font pairing' },
-      { kind: 'value', text: '6. [Lapa / Curated] site:curated.design observability landing page' },
-      { kind: 'ok', text: 'Shortlist 3-5 verified live URLs -> inspect real CSS/font DNA.' },
+      { kind: 'value', text: '2. [InstaLanding.ai] site:instalanding.ai developer observability dark-technical' },
+      { kind: 'value', text: '3. [Awwwards] site:awwwards.com/sites observability dark-technical' },
+      { kind: 'value', text: '4. [SiteInspire] site:siteinspire.com observability precision' },
+      { kind: 'value', text: '5. [Minimal Gallery] site:minimal.gallery devtool observability' },
+      { kind: 'value', text: '6. [Typewolf] site:typewolf.com dark-technical font pairing' },
+      { kind: 'ok', text: 'Shortlist 3-5 verified URLs (or /llms.txt) -> inspect real CSS/font DNA.' },
     ],
   },
 };
 
 export const GALLERIES = [
   { name: 'Godly', url: 'https://godly.website', focus: 'Modern SaaS, AI tools, motion craft' },
+  { name: 'InstaLanding.ai', url: 'https://instalanding.ai', focus: 'Single-file HTML pages, motion studies & /llms.txt' },
   { name: 'Awwwards', url: 'https://www.awwwards.com/websites/', focus: 'Art direction, spatial grids, studio sites' },
   { name: 'SiteInspire', url: 'https://www.siteinspire.com', focus: 'Swiss typography, architecture, restraint' },
   { name: 'Minimal Gallery', url: 'https://minimal.gallery', focus: 'Calm whitespace, refined neutral palettes' },

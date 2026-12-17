@@ -206,6 +206,40 @@ function initStaticCopyButtons() {
   }
 }
 
+function initHowToVideo() {
+  const video = document.getElementById('howto-video');
+  const buttons = [...document.querySelectorAll('.chapter-btn')];
+  if (!video || buttons.length === 0) return;
+
+  const setActive = (time) => {
+    let activeBtn = buttons[0];
+    for (const btn of buttons) {
+      if (time + 0.15 >= Number(btn.dataset.time)) {
+        activeBtn = btn;
+      }
+    }
+    for (const btn of buttons) {
+      btn.classList.toggle('is-active', btn === activeBtn);
+    }
+  };
+
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => {
+      const start = Number(btn.dataset.time);
+      video.currentTime = start;
+      setActive(start);
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch((err) => {
+          btn.title = err instanceof Error ? err.message : 'Click play in the video controls';
+        });
+      }
+    });
+  }
+
+  video.addEventListener('timeupdate', () => setActive(video.currentTime));
+}
+
 function initThemeToggle() {
   if (typeof window.__applyDesignScoutTheme === 'function') {
     window.__applyDesignScoutTheme(document.documentElement.getAttribute('data-theme') === 'dark');
@@ -217,3 +251,4 @@ initSpecimenTabs();
 initGalleryGrid();
 initPlatformHub();
 initStaticCopyButtons();
+initHowToVideo();
